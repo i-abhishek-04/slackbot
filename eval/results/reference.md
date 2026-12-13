@@ -1,6 +1,6 @@
 # Eval results: Reference replies (checks the eval itself)
 
-Run on 13 Dec 2026 23:42. **28/28 correct (100%)**, 0 answered after one self-repair, average 2 ms per question.
+Run on 14 Dec 2026 00:21. **28/28 correct (100%)**, 0 answered after one self-repair, average 41 ms per question.
 
 | Category | Correct |
 |---|---|

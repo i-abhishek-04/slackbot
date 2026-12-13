@@ -12,7 +12,7 @@
       "status": "ok",
       "sql": "SELECT SUM(leads) AS total_leads FROM ad_metrics_daily WHERE date BETWEEN '2026-11-30' AND '2026-12-06' LIMIT 500",
       "attempts": 1,
-      "duration_ms": 10
+      "duration_ms": 156
     },
     {
       "id": "q02",
@@ -23,7 +23,7 @@
       "status": "ok",
       "sql": "SELECT ROUND(SUM(spend), 2) AS total_spend FROM ad_metrics_daily WHERE date BETWEEN '2026-11-01' AND '2026-11-30' LIMIT 500",
       "attempts": 1,
-      "duration_ms": 2
+      "duration_ms": 47
     },
     {
       "id": "q03",
@@ -34,7 +34,7 @@
       "status": "ok",
       "sql": "SELECT c.name AS client, ROUND(SUM(a.spend) / NULLIF(SUM(a.leads), 0), 2) AS cost_per_lead FROM ad_metrics_daily AS a JOIN campaigns AS k ON k.id = a.campaign_id JOIN clients AS c ON c.id = k.client_id WHERE k.platform = 'meta_ads' AND a.date BETWEEN '2026-11-01' AND '2026-11-30' GROUP BY c.name HAVING SUM(a.leads) > 0 ORDER BY cost_per_lead DESC LIMIT 500",
       "attempts": 1,
-      "duration_ms": 3
+      "duration_ms": 63
     },
     {
       "id": "q04",
@@ -45,7 +45,7 @@
       "status": "ok",
       "sql": "SELECT c.name AS client, ROUND(SUM(a.revenue) / NULLIF(SUM(a.spend), 0), 2) AS roas FROM ad_metrics_daily AS a JOIN campaigns AS k ON k.id = a.campaign_id JOIN clients AS c ON c.id = k.client_id WHERE a.date BETWEEN '2026-11-01' AND '2026-11-30' GROUP BY c.name ORDER BY roas DESC LIMIT 500",
       "attempts": 1,
-      "duration_ms": 2
+      "duration_ms": 46
     },
     {
       "id": "q05",
@@ -56,7 +56,7 @@
       "status": "ok",
       "sql": "SELECT STRFTIME('%Y-%m', a.date) AS month, k.platform, ROUND(SUM(a.spend), 2) AS spend FROM ad_metrics_daily AS a JOIN campaigns AS k ON k.id = a.campaign_id JOIN clients AS c ON c.id = k.client_id WHERE c.name = 'Aranya Skin Co.' AND a.date BETWEEN '2026-09-01' AND '2026-11-30' GROUP BY month, k.platform ORDER BY month, k.platform LIMIT 500",
       "attempts": 1,
-      "duration_ms": 2
+      "duration_ms": 77
     },
     {
       "id": "q06",
@@ -67,7 +67,7 @@
       "status": "ok",
       "sql": "WITH w AS (SELECT c.name AS client, SUM(CASE WHEN t.date BETWEEN '2026-12-07' AND '2026-12-13' THEN t.sessions ELSE 0 END) AS this_week, SUM(CASE WHEN t.date BETWEEN '2026-11-30' AND '2026-12-06' THEN t.sessions ELSE 0 END) AS last_week FROM website_traffic_daily AS t JOIN clients AS c ON c.id = t.client_id WHERE t.source = 'organic' GROUP BY c.name) SELECT client, this_week, last_week, ROUND(100.0 * (this_week - last_week) / last_week, 1) AS change_pct FROM w WHERE this_week < last_week ORDER BY change_pct LIMIT 500",
       "attempts": 1,
-      "duration_ms": 4
+      "duration_ms": 61
     },
     {
       "id": "q07",
@@ -78,7 +78,7 @@
       "status": "ok",
       "sql": "WITH x AS (SELECT c.name AS client, SUM(CASE WHEN a.date >= '2026-12-07' THEN a.spend END) / NULLIF(SUM(CASE WHEN a.date >= '2026-12-07' THEN a.leads END), 0) AS cpl_this, SUM(CASE WHEN a.date < '2026-12-07' THEN a.spend END) / NULLIF(SUM(CASE WHEN a.date < '2026-12-07' THEN a.leads END), 0) AS cpl_last FROM ad_metrics_daily AS a JOIN campaigns AS k ON k.id = a.campaign_id JOIN clients AS c ON c.id = k.client_id WHERE k.platform = 'meta_ads' AND a.date BETWEEN '2026-11-30' AND '2026-12-13' GROUP BY c.name) SELECT client, ROUND(cpl_last, 2) AS cpl_last_week, ROUND(cpl_this, 2) AS cpl_this_week, ROUND(100.0 * (cpl_this - cpl_last) / cpl_last, 1) AS change_pct FROM x WHERE NOT cpl_last IS NULL ORDER BY change_pct DESC LIMIT 500",
       "attempts": 1,
-      "duration_ms": 4
+      "duration_ms": 78
     },
     {
       "id": "q08",
@@ -89,7 +89,7 @@
       "status": "ok",
       "sql": "SELECT COUNT(*) AS active_campaigns FROM campaigns WHERE status = 'active' LIMIT 500",
       "attempts": 1,
-      "duration_ms": 1
+      "duration_ms": 15
     },
     {
       "id": "q09",
@@ -100,7 +100,7 @@
       "status": "ok",
       "sql": "SELECT COUNT(*) AS clients FROM clients LIMIT 500",
       "attempts": 1,
-      "duration_ms": 1
+      "duration_ms": 16
     },
     {
       "id": "q10",
@@ -111,7 +111,7 @@
       "status": "ok",
       "sql": "SELECT s.position FROM seo_keywords AS s JOIN clients AS c ON c.id = s.client_id WHERE c.name = 'SmileCraft Dental' AND s.keyword = 'dentist near me' AND s.date = '2026-12-13' LIMIT 500",
       "attempts": 1,
-      "duration_ms": 1
+      "duration_ms": 31
     },
     {
       "id": "q11",
@@ -122,7 +122,7 @@
       "status": "ok",
       "sql": "SELECT keyword, MAX(search_volume) AS search_volume FROM seo_keywords GROUP BY keyword ORDER BY search_volume DESC LIMIT 500",
       "attempts": 1,
-      "duration_ms": 1
+      "duration_ms": 16
     },
     {
       "id": "q12",
@@ -133,7 +133,7 @@
       "status": "ok",
       "sql": "SELECT c.name AS client, COUNT(DISTINCT s.keyword) AS near_me_keywords FROM seo_keywords AS s JOIN clients AS c ON c.id = s.client_id WHERE s.is_near_me = 1 GROUP BY c.name ORDER BY near_me_keywords DESC LIMIT 500",
       "attempts": 1,
-      "duration_ms": 3
+      "duration_ms": 47
     },
     {
       "id": "q13",
@@ -144,7 +144,7 @@
       "status": "ok",
       "sql": "SELECT ROUND(1.0 * SUM(a.clicks) / NULLIF(SUM(a.impressions), 0), 4) AS ctr FROM ad_metrics_daily AS a JOIN campaigns AS k ON k.id = a.campaign_id WHERE k.name = 'Aranya | Search | Brand' AND a.date BETWEEN '2026-11-01' AND '2026-11-30' LIMIT 500",
       "attempts": 1,
-      "duration_ms": 2
+      "duration_ms": 30
     },
     {
       "id": "q14",
@@ -155,7 +155,7 @@
       "status": "ok",
       "sql": "SELECT ROUND(SUM(a.revenue), 2) AS revenue FROM ad_metrics_daily AS a JOIN campaigns AS k ON k.id = a.campaign_id JOIN clients AS c ON c.id = k.client_id WHERE c.name = 'WoodNest Furniture' AND a.date BETWEEN '2026-10-01' AND '2026-10-31' LIMIT 500",
       "attempts": 1,
-      "duration_ms": 2
+      "duration_ms": 31
     },
     {
       "id": "q15",
@@ -166,7 +166,7 @@
       "status": "ok",
       "sql": "SELECT k.name AS campaign, SUM(a.leads) AS leads FROM ad_metrics_daily AS a JOIN campaigns AS k ON k.id = a.campaign_id WHERE a.date BETWEEN '2026-11-01' AND '2026-11-30' GROUP BY k.name ORDER BY leads DESC LIMIT 500",
       "attempts": 1,
-      "duration_ms": 2
+      "duration_ms": 32
     },
     {
       "id": "q16",
@@ -177,7 +177,7 @@
       "status": "ok",
       "sql": "SELECT ROUND(AVG(daily_spend), 2) AS avg_daily_spend FROM (SELECT a.date, SUM(a.spend) AS daily_spend FROM ad_metrics_daily AS a JOIN campaigns AS k ON k.id = a.campaign_id JOIN clients AS c ON c.id = k.client_id WHERE c.name = 'LedgerLoop' AND a.date BETWEEN '2026-11-01' AND '2026-11-30' GROUP BY a.date) LIMIT 500",
       "attempts": 1,
-      "duration_ms": 2
+      "duration_ms": 31
     },
     {
       "id": "q17",
@@ -188,7 +188,7 @@
       "status": "ok",
       "sql": "SELECT SUM(a.conversions) AS orders FROM ad_metrics_daily AS a JOIN campaigns AS k ON k.id = a.campaign_id JOIN clients AS c ON c.id = k.client_id WHERE c.name = 'Tadka Express Kitchens' AND k.platform = 'meta_ads' AND a.date BETWEEN '2026-12-01' AND '2026-12-13' LIMIT 500",
       "attempts": 1,
-      "duration_ms": 2
+      "duration_ms": 31
     },
     {
       "id": "q18",
@@ -199,7 +199,7 @@
       "status": "ok",
       "sql": "SELECT c.account_manager, ROUND(SUM(a.spend), 2) AS total_spend FROM ad_metrics_daily AS a JOIN campaigns AS k ON k.id = a.campaign_id JOIN clients AS c ON c.id = k.client_id WHERE a.date BETWEEN '2026-11-01' AND '2026-11-30' GROUP BY c.account_manager ORDER BY total_spend DESC LIMIT 500",
       "attempts": 1,
-      "duration_ms": 2
+      "duration_ms": 15
     },
     {
       "id": "q19",
@@ -210,7 +210,7 @@
       "status": "ok",
       "sql": "SELECT STRFTIME('%Y-%m', date) AS month, ROUND(SUM(revenue), 2) AS revenue FROM ad_metrics_daily GROUP BY month ORDER BY revenue DESC LIMIT 500",
       "attempts": 1,
-      "duration_ms": 3
+      "duration_ms": 108
     },
     {
       "id": "q20",
@@ -221,7 +221,7 @@
       "status": "ok",
       "sql": "SELECT name, monthly_budget FROM clients WHERE name = 'Skyline Habitat Developers' LIMIT 500",
       "attempts": 1,
-      "duration_ms": 1
+      "duration_ms": 32
     },
     {
       "id": "q21",
@@ -232,7 +232,7 @@
       "status": "ok",
       "sql": "SELECT ROUND(100.0 * (SUM(CASE WHEN t.date >= '2026-12-07' THEN t.sessions END) - SUM(CASE WHEN t.date < '2026-12-07' THEN t.sessions END)) / SUM(CASE WHEN t.date < '2026-12-07' THEN t.sessions END), 1) AS change_pct FROM website_traffic_daily AS t JOIN clients AS c ON c.id = t.client_id WHERE c.name = 'IronCore Fitness Studio' AND t.source = 'organic' AND t.date BETWEEN '2026-11-30' AND '2026-12-13' LIMIT 500",
       "attempts": 1,
-      "duration_ms": 2
+      "duration_ms": 47
     },
     {
       "id": "q22",
@@ -243,7 +243,7 @@
       "status": "ok",
       "sql": "SELECT name, status FROM campaigns WHERE status IN ('paused', 'ended') LIMIT 500",
       "attempts": 1,
-      "duration_ms": 1
+      "duration_ms": 16
     },
     {
       "id": "q23",
@@ -254,7 +254,7 @@
       "status": "ok",
       "sql": "SELECT ROUND(1.0 * SUM(t.conversions) / NULLIF(SUM(t.sessions), 0), 4) AS organic_conversion_rate FROM website_traffic_daily AS t JOIN clients AS c ON c.id = t.client_id WHERE c.name = 'SmileCraft Dental' AND t.source = 'organic' AND t.date BETWEEN '2026-11-01' AND '2026-11-30' LIMIT 500",
       "attempts": 1,
-      "duration_ms": 2
+      "duration_ms": 32
     },
     {
       "id": "q24",
@@ -276,7 +276,7 @@
       "status": "cannot_answer",
       "sql": null,
       "attempts": 1,
-      "duration_ms": 0
+      "duration_ms": 16
     },
     {
       "id": "q26",
@@ -287,7 +287,7 @@
       "status": "cannot_answer",
       "sql": null,
       "attempts": 1,
-      "duration_ms": 0
+      "duration_ms": 16
     },
     {
       "id": "q27",
@@ -298,7 +298,7 @@
       "status": "cannot_answer",
       "sql": null,
       "attempts": 1,
-      "duration_ms": 0
+      "duration_ms": 16
     },
     {
       "id": "q28",
@@ -309,7 +309,7 @@
       "status": "ok",
       "sql": "SELECT SUM(a.leads) AS leads FROM ad_metrics_daily AS a JOIN campaigns AS k ON k.id = a.campaign_id JOIN clients AS c ON c.id = k.client_id WHERE c.name = 'Skyline Habitat Developers' AND a.date BETWEEN '2026-11-01' AND '2026-11-30' LIMIT 500",
       "attempts": 1,
-      "duration_ms": 2
+      "duration_ms": 32
     }
   ]
 }

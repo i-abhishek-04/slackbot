@@ -120,7 +120,7 @@ def _fmt(value) -> str:
 # Number verification
 # ---------------------------------------------------------------------------
 _DATES = re.compile(r"\b\d{4}-\d{2}(?:-\d{2})?\b")
-_NUMBERS = re.compile(r"\d[\d,]*(?:\.\d+)?")
+_NUMBERS = re.compile(r"(?<![\d.])-?\d[\d,]*(?:\.\d+)?")
 
 
 def find_unverified_numbers(text: str, df: pd.DataFrame, question: str = "") -> list[str]:
@@ -136,11 +136,13 @@ def find_unverified_numbers(text: str, df: pd.DataFrame, question: str = "") -> 
     for raw in _NUMBERS.findall(_DATES.sub(" ", text)):
         raw = raw.rstrip(",")
         value = _to_float(raw)
-        if value.is_integer() and (value <= 31 or 1900 <= value <= 2100):
+        if value.is_integer() and (abs(value) <= 31 or 1900 <= value <= 2100):
             continue
         decimals = len(raw.split(".")[1]) if "." in raw else 0
         tolerance = 0.5 * 10 ** -decimals + 1e-9  # "₹633" matches 632.81; "5.3" matches 5.26
-        if not any(abs(k - value) <= tolerance or abs(k * 100 - value) <= tolerance for k in known):
+        # Unsigned numbers in prose (e.g. "dropped 28.5%") can match negative table values (-28.5).
+        candidates = known if raw.startswith("-") else known + [abs(k) for k in known]
+        if not any(abs(k - value) <= tolerance or abs(k * 100 - value) <= tolerance for k in candidates):
             if raw not in unverified:
                 unverified.append(raw)
     return unverified

@@ -5,7 +5,7 @@ Ask questions about Google Ads, Meta Ads, SEO and website traffic in plain Engli
 automatic weekly health check across every client, and produce client reports in one click.
 Every number comes from a database query, never from the AI's imagination.
 
-[![tests](https://github.com/YOUR_USERNAME/magnus-pulse/actions/workflows/tests.yml/badge.svg)](https://github.com/YOUR_USERNAME/magnus-pulse/actions/workflows/tests.yml)
+[![tests](https://github.com/i-abhishek-04/slackbot/actions/workflows/tests.yml/badge.svg)](https://github.com/i-abhishek-04/slackbot/actions/workflows/tests.yml)
 ![Python](https://img.shields.io/badge/python-3.11%2B-blue)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 
@@ -188,7 +188,7 @@ are unknown, so I assumed:
 Python 3.11+. On first start the app builds its own demo database.
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/magnus-pulse.git && cd magnus-pulse
+git clone https://github.com/i-abhishek-04/slackbot.git && cd slackbot
 pip install -r requirements.txt
 streamlit run app/Home.py
 ```

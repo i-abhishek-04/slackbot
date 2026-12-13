@@ -56,6 +56,14 @@ def test_ratio_written_as_percentage_is_verified():
     assert find_unverified_numbers("CTR was 1.23%.", df) == []
 
 
+def test_negative_numbers_are_verified_and_sign_flips_flagged():
+    df = pd.DataFrame({"change_pct": [-28.5], "pos_gain": [28.5]})
+    assert find_unverified_numbers("Organic traffic changed by -28.5%.", df) == []
+    assert find_unverified_numbers("Organic traffic dropped 28.5%.", df) == []
+    assert find_unverified_numbers("Wrong sign: -632.81.", df) == ["-632.81"]
+    assert find_unverified_numbers("Positive only table: -28.5%.", pd.DataFrame({"gain": [28.5]})) == ["-28.5"]
+
+
 # --- Writing the answer --------------------------------------------------------------
 
 def test_answer_is_labelled_and_suggestion_split_off():

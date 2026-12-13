@@ -18,7 +18,7 @@ Free hosting with a public link like `https://magnus-pulse.streamlit.app`. About
 3. Fill in:
    | Field | Value |
    |---|---|
-   | Repository | `YOUR_USERNAME/magnus-pulse` |
+   | Repository | `i-abhishek-04/slackbot` |
    | Branch | `main` |
    | Main file path | `app/Home.py` |
    | App URL | e.g. `magnus-pulse` (gives `magnus-pulse.streamlit.app`) |
