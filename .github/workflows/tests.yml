@@ -1,0 +1,33 @@
+# Runs on every push and pull request. Needs no API keys: the tests use FakeLLM
+# and the eval runs in --reference mode (hand-written correct replies).
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Build the demo database
+        run: python -m magnus_pulse.data.seed_synthetic
+
+      - name: Run tests
+        run: pytest -q
+
+      - name: Check the eval harness (reference replies must score 100%)
+        run: python eval/run_eval.py --reference

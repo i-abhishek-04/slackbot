@@ -1,0 +1,22 @@
+# Exact versions that were tested together (Python 3.11-3.13), so the
+# deployed app behaves exactly like it did on your machine.
+# To upgrade: change a version, run `pytest`, then commit.
+
+# Database + data
+sqlalchemy==2.1.10
+pandas==3.1.2
+numpy>=2.0,<3          # range: newest numpy releases need a newer Python
+python-dotenv==1.2.4
+
+# LLM providers + SQL safety guard
+sqlglot==30.40.0
+google-genai==3.9.0
+groq==1.7.0
+
+# Web app, charts, Excel
+streamlit==1.68.0
+plotly==7.2.0
+openpyxl==3.1.5
+
+# Testing
+pytest==9.2.0

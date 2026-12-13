@@ -1,0 +1,7 @@
+# Tool settings only. Dependencies live in requirements.txt.
+
+[tool.pytest.ini_options]
+# Lets tests do `import magnus_pulse` (and pages `import common`) when you run plain `pytest`
+# from the repo root.
+pythonpath = [".", "app", "eval"]  # "app": pages `import common`; "eval": tests import the eval
+testpaths = ["tests"]

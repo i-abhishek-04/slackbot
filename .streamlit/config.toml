@@ -1,0 +1,12 @@
+# Streamlit settings (safe to commit: no secrets here).
+# Secrets go in .streamlit/secrets.toml, which is git-ignored.
+
+[theme]
+base = "light"
+primaryColor = "#257de0"
+
+[client]
+showSidebarNavigation = true
+
+[server]
+maxUploadSize = 5  # MB: plenty for campaign exports, protects the free server
